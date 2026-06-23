@@ -1,0 +1,153 @@
+/* ========================================
+   EV GROUP - MAIN STYLES (DARK THEME)
+   ======================================== */
+
+@import './styles/style.css';
+@import './styles/animations.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 32 100% 46%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 216 78% 37%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 43 65% 53%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 32 100% 46%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased;
+    background-color: #000000;
+    color: #9ca3af;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Primary Button - Orange */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-sm tracking-wide transition-all duration-300;
+    background: linear-gradient(135deg, #ea7a00 0%, #c46a00 100%);
+    color: #000;
+    font-weight: 600;
+  }
+  
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(234, 122, 0, 0.3);
+  }
+  
+  /* Secondary Button - Outline */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium text-sm tracking-wide border transition-all duration-300;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    background: transparent;
+  }
+  
+  .btn-secondary:hover {
+    border-color: #ea7a00;
+    color: #ea7a00;
+    background: rgba(234, 122, 0, 0.05);
+  }
+  
+  /* Card Styles */
+  .card-premium {
+    @apply rounded-2xl overflow-hidden;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s ease;
+  }
+  
+  .card-premium:hover {
+    border-color: rgba(234, 122, 0, 0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(234, 122, 0, 0.1);
+  }
+  
+  /* Gold Underline */
+  .gold-underline {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #ea7a00, #D4A23A);
+    border-radius: 1px;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+::selection {
+  background: rgba(234, 122, 0, 0.3);
+  color: #fff;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}

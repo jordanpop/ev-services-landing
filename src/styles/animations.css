@@ -1,0 +1,414 @@
+/* ========================================
+   EV GROUP - ANIMATIONS
+   Darkroom-inspired effects
+   ======================================== */
+
+/* ========================================
+   1. PAGE INTRO ANIMATION
+   ======================================== */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.intro-content {
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.intro-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+  line-height: 1;
+}
+
+.intro-subtitle {
+  font-family: 'Space Grotesk', monospace;
+  font-size: clamp(0.625rem, 1.5vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-top: var(--space-lg);
+}
+
+/* Scramble Text Effect */
+.scramble-char {
+  display: inline-block;
+  font-family: 'Space Grotesk', monospace;
+}
+
+/* ========================================
+   2. SCROLL-TRIGGERED ANIMATIONS
+   ======================================== */
+
+/* Fade + Slide Up */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade + Slide Left */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Fade + Slide Right */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Scale In */
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Blur In */
+.reveal-blur {
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-blur.is-visible {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* ========================================
+   3. SVG REVEAL ANIMATIONS
+   ======================================== */
+
+/* SVG Path Draw */
+.svg-draw path,
+.svg-draw line,
+.svg-draw circle,
+.svg-draw rect {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+.svg-draw.is-visible path,
+.svg-draw.is-visible line,
+.svg-draw.is-visible circle,
+.svg-draw.is-visible rect {
+  animation: draw-path 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes draw-path {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* SVG Fade In with Scale */
+.svg-reveal {
+  opacity: 0;
+  transform: scale(0.8) rotate(-5deg);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svg-reveal.is-visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* SVG Mask Reveal */
+.svg-mask-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svg-mask-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* SVG Glow Pulse */
+.svg-glow {
+  filter: drop-shadow(0 0 0 rgba(234, 122, 0, 0));
+  transition: filter 0.5s ease;
+}
+
+.svg-glow:hover,
+.svg-glow.is-visible {
+  filter: drop-shadow(0 0 20px rgba(234, 122, 0, 0.5));
+}
+
+/* Pulse Ring Animation */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Floating Particle Animation */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.2;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-10px) translateX(-5px);
+    opacity: 0.3;
+  }
+  75% {
+    transform: translateY(-30px) translateX(5px);
+    opacity: 0.4;
+  }
+}
+
+/* Floating Chip Animation */
+@keyframes float-chip {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+/* ========================================
+   4. STAGGERED ANIMATIONS
+   ======================================== */
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stagger-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays */
+.stagger-1 { transition-delay: 0ms; }
+.stagger-2 { transition-delay: 100ms; }
+.stagger-3 { transition-delay: 200ms; }
+.stagger-4 { transition-delay: 300ms; }
+.stagger-5 { transition-delay: 400ms; }
+.stagger-6 { transition-delay: 500ms; }
+
+/* ========================================
+   5. FLOATING DECORATIONS
+   ======================================== */
+
+@keyframes float-1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(3deg); }
+}
+
+@keyframes float-2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(-2deg); }
+}
+
+@keyframes float-3 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(15px, -20px); }
+  66% { transform: translate(-10px, 10px); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(50px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(50px) rotate(-360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.2; }
+  100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+.float-1 { animation: float-1 8s ease-in-out infinite; }
+.float-2 { animation: float-2 6s ease-in-out infinite; }
+.float-3 { animation: float-3 12s ease-in-out infinite; }
+.orbit { animation: orbit 20s linear infinite; }
+.pulse-ring { animation: pulse-ring 4s ease-in-out infinite; }
+
+/* ========================================
+   6. HOVER EFFECTS
+   ======================================== */
+
+/* Magnetic Button Effect Base */
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Glow on Hover */
+.hover-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 40px rgba(234, 122, 0, 0.3);
+}
+
+/* Underline Expand */
+.hover-line {
+  position: relative;
+}
+
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--color-orange);
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.hover-line:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Card Hover Lift */
+.card-hover {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  border-color: rgba(234, 122, 0, 0.3);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(234, 122, 0, 0.1);
+}
+
+/* ========================================
+   7. TEXT ANIMATIONS
+   ======================================== */
+
+/* Character Reveal */
+.char-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.char-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Word Split Animation */
+.word-split .word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word-split .word span {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word-split.is-visible .word span {
+  transform: translateY(0);
+}
+
+/* ========================================
+   8. PARALLAX
+   ======================================== */
+
+.parallax {
+  will-change: transform;
+}
+
+/* ========================================
+   9. REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale,
+  .reveal-blur,
+  .stagger-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+  
+  .svg-draw path,
+  .svg-draw line,
+  .svg-draw circle,
+  .svg-draw rect {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  
+  .float-1, .float-2, .float-3, .orbit, .pulse-ring {
+    animation: none;
+  }
+}
